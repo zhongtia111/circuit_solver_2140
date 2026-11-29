@@ -1,4 +1,5 @@
 // Jayden Tran EECE2140
+// tasks.h: T12 task functions. Declares task1() through task7().
 #ifndef TASKS_H
 #define TASKS_H
 
