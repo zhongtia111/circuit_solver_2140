@@ -1,4 +1,5 @@
 // Jayden Tran EECE2140
+// tasks.cpp: T12 task functions. One function per menu option, called from the switch in main.cpp.
 #include <iostream>
 #include <string>
 #include <vector>
@@ -10,18 +11,23 @@
 
 using namespace std;
 
+// T12 Jayden: the loaded circuit and the latest results, shared by every task
 Circuit circuit;
 vector<double> nodeVoltages;
 vector<double> branchCurrents;
 vector<double> powers;
 bool solved = false;
 
+// T1 Tianhong: loads a netlist from a file
 void task1() { cout << "Not implemented yet\n"; }
 
+// T2 Tianhong: reads a netlist typed into the terminal
 void task2() { cout << "Not implemented yet\n"; }
 
+// T3 Tianhong: prints the loaded circuit
 void task3() { cout << "Not implemented yet\n"; }
 
+// T4 Jayden: validates the loaded circuit and lists any errors
 void task4() {
     Validator validator;
     if (validator.validateCircuit(circuit)) {
@@ -34,7 +40,7 @@ void task4() {
     }
 }
 
-// T5 Joseph
+// T5 Joseph: validates, then solves the circuit and stores the results
 void task5() {
     Validator validator;
     if (!validator.validateCircuit(circuit)) {
@@ -63,6 +69,7 @@ void task5() {
     cout << "Circuit solved. Choose option 6 to see the results.\n";
 }
 
+// T6B Jayden: shows the results table, or asks the user to solve first
 void task6() {
     if (!solved) {
         cout << "No results yet. Solve the circuit first (option 5).\n";
@@ -72,6 +79,7 @@ void task6() {
     output.printResults(circuit, nodeVoltages, branchCurrents, powers);
 }
 
+// T7 Jayden: loads the built-in example circuit and clears old results
 void task7() {
     circuit = Circuit();
     circuit.addComponent(Component("V1", 'V', 1, 0, 10.0));
