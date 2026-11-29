@@ -163,8 +163,8 @@ The solver is validated against at least 10 DC circuits with hand-calculated
 answers. The target is matching hand calculations within **0.1%** on every test
 circuit, plus correct error messages on a set of invalid inputs.
 
-The test circuits are in `tests/`. Each file lists its expected answers in
-comments at the bottom.
+The test circuits are in `tests/`. Their hand-worked expected answers are in
+`tests/expected_results.md`.
 
 ---
 
