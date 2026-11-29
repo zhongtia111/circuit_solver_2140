@@ -1,4 +1,5 @@
 // Jayden Tran EECE2140
+// output.cpp: T6B results display. Prints node voltages, branch currents, and power in a table.
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -7,10 +8,16 @@
 
 using namespace std;
 
+// T6B Jayden: sets how many decimal places each value is printed with
 Output::Output(int precision) : precision(precision) {}
 
+// T6B Jayden: turns a value into text with a unit prefix, for example 0.005 A becomes "5.000 mA"
 string Output::formatValue(double value, const string& unit) const {
     double size = fabs(value);
+    if (size < 1e-12) {
+        value = 0;
+        size = 0;
+    }
     double scaled = value;
     string prefix = "";
     if (size != 0 && size < 1e-6) {
@@ -28,6 +35,7 @@ string Output::formatValue(double value, const string& unit) const {
     return text.str();
 }
 
+// T6B Jayden: prints the full results table
 void Output::printResults(const Circuit& circuit, const vector<double>& nodeVoltages,
                           const vector<double>& branchCurrents, const vector<double>& powers) const {
     cout << "\n========== Results ==========\n";
@@ -39,6 +47,7 @@ void Output::printResults(const Circuit& circuit, const vector<double>& nodeVolt
     cout << "=============================\n";
 }
 
+// T6B Jayden: prints the voltage at every node except ground
 void Output::printNodeVoltages(const vector<double>& nodeVoltages) const {
     cout << "Node Voltages\n";
     if (nodeVoltages.size() <= 1) {
@@ -50,6 +59,7 @@ void Output::printNodeVoltages(const vector<double>& nodeVoltages) const {
     }
 }
 
+// T6B Jayden: prints the current through every component
 void Output::printBranchCurrents(const Circuit& circuit, const vector<double>& branchCurrents) const {
     const vector<Component>& components = circuit.getComponents();
     cout << "Branch Currents\n";
@@ -63,6 +73,7 @@ void Output::printBranchCurrents(const Circuit& circuit, const vector<double>& b
     }
 }
 
+// T6B Jayden: prints each component's power and the net power, which should be 0
 void Output::printPower(const Circuit& circuit, const vector<double>& powers) const {
     const vector<Component>& components = circuit.getComponents();
     cout << "Power\n";

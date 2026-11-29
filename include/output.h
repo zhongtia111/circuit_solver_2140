@@ -1,4 +1,5 @@
 // Jayden Tran EECE2140
+// output.h: T6B results display. Declares the Output class.
 #ifndef OUTPUT_H
 #define OUTPUT_H
 
