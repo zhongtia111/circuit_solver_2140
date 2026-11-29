@@ -69,40 +69,64 @@ task. Tasks that are not finished yet print "not implemented yet".
 
 ## Netlist Input Format
 
-> **Draft format — subject to change once the input parser is finalized.**
-
-Each line describes one component by its name, the two nodes it connects, and its
-value. Node `0` is reserved for ground.
-
-<!-- TODO: confirm the exact syntax, units, and source conventions -->
+Each line describes one component: its name, the two nodes it connects, and its
+value. Node `0` is ground. Number the other nodes 1, 2, 3, ... with no gaps.
+Lines starting with `#` are comments.
 
 ```
-# <Name> <Node+> <Node-> <Value>
+# <Name> <NodeA> <NodeB> <Value>
+V1 1 0 10        # voltage source, 10 V, NodeA is the + side
 R1 1 2 1000      # resistor, 1000 ohms
-V1 1 0 5         # voltage source, 5 V
-I1 2 0 0.01      # current source, 10 mA
+I1 2 0 0.002     # current source, 2 mA pushed into NodeA
 ```
 
-_Placeholder: document units, sign conventions, comment syntax, and any header
-lines once the format is locked in._
+- The first letter of the name sets the type: `R` resistor (ohms), `V` voltage
+  source (volts), `I` current source (amps).
+- Currents are measured from NodeA to NodeB through the component.
+- Positive power means the component absorbs power. Negative means it delivers it.
 
 ---
 
-## Sample Output
+## Example Use
 
-> **Placeholder — replace with real output once the solver produces results.**
-
-<!-- TODO: paste actual program output for a known test circuit -->
+Load the built-in example (option 7), solve it (option 5), then show the results
+(option 6):
 
 ```
+Enter choice: 7
+Loaded example circuit:
+  V1 1 0 10
+  R1 1 2 1000
+  R2 2 0 2000
+  R3 2 0 2000
+
+Enter choice: 5
+Circuit solved. Choose option 6 to see the results.
+
+Enter choice: 6
+
+========== Results ==========
 Node Voltages
-  Node 1:  5.000 V
-  Node 2:  2.500 V
+  Node 1           10.000 V
+  Node 2            5.000 V
 
-Branch Currents / Power
-  R1:  2.50 mA,  12.50 mW absorbed
-  V1: -2.50 mA,  12.50 mW delivered
+Branch Currents
+  V1              -5.000 mA
+  R1               5.000 mA
+  R2               2.500 mA
+  R3               2.500 mA
+
+Power
+  V1              50.000 mW  delivered
+  R1              25.000 mW  absorbed
+  R2              12.500 mW  absorbed
+  R3              12.500 mW  absorbed
+  Net               0.000 W  (should be 0)
+=============================
 ```
+
+If a circuit cannot be solved (a floating node, or two voltage sources fighting
+each other), option 5 prints an error instead of crashing.
 
 ---
 
@@ -139,7 +163,8 @@ The solver is validated against at least 10 DC circuits with hand-calculated
 answers. The target is matching hand calculations within **0.1%** on every test
 circuit, plus correct error messages on a set of invalid inputs.
 
-<!-- TODO: describe how to run the test circuits once that process exists -->
+The test circuits are in `tests/`. Their hand-worked expected answers are in
+`tests/expected_results.md`.
 
 ---
 
@@ -152,6 +177,7 @@ Out of scope for this project:
 - Dependent (controlled) sources
 - Any graphical user interface or schematic editor
 - Exporting results to formats other than plain text
+- Node numbers must not skip a number (using 0 and 2 but no 1 is treated as unsolvable)
 
 ---
 

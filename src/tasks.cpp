@@ -6,6 +6,7 @@
 #include "circuit.h"
 #include "validate.h"
 #include "output.h"
+#include "solver.h"
 
 using namespace std;
 
@@ -33,7 +34,34 @@ void task4() {
     }
 }
 
-void task5() { cout << "Not implemented yet\n"; }
+// T5 Joseph
+void task5() {
+    Validator validator;
+    if (!validator.validateCircuit(circuit)) {
+        cout << "Cannot solve. Fix these first:\n";
+        for (const string& error : validator.getErrors()) {
+            cout << "  - " << error << "\n";
+        }
+        solved = false;
+        return;
+    }
+
+    Solver solver;
+    solver.buildNodalMatrix(circuit);
+    if (!solver.gaussianElimination()) {
+        cout << "Circuit cannot be solved. Check for a floating node or a loop of only voltage sources.\n";
+        solved = false;
+        return;
+    }
+    solver.computeBranchCurrents(circuit);
+    solver.computePower(circuit);
+
+    nodeVoltages = solver.getNodeVoltages();
+    branchCurrents = solver.getBranchCurrents();
+    powers = solver.getPowers();
+    solved = true;
+    cout << "Circuit solved. Choose option 6 to see the results.\n";
+}
 
 void task6() {
     if (!solved) {
