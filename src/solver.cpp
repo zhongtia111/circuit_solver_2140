@@ -19,8 +19,13 @@ void Solver::buildNodalMatrix(const Circuit& circuit) {
     }
 
     int size = n + sources;
-    matrix.assign(size, vector<double>(size, 0.0));
-    rhs.assign(size, 0.0);
+    matrix.clear();
+    rhs.clear();
+    for (int i = 0; i < size; i++) {
+        vector<double> zeros(size, 0.0);
+        matrix.push_back(zeros);
+        rhs.push_back(0.0);
+    }
 
     int row = n;
     for (const Component& c : components) {
@@ -52,7 +57,10 @@ void Solver::buildNodalMatrix(const Circuit& circuit) {
         }
     }
 
-    nodeVoltages.assign(n + 1, 0.0);
+    nodeVoltages.clear();
+    for (int i = 0; i <= n; i++) {
+        nodeVoltages.push_back(0.0);
+    }
     branchCurrents.clear();
     powers.clear();
     solution.clear();
@@ -76,8 +84,14 @@ bool Solver::gaussianElimination() {
             singular = true;
             return false;
         }
-        swap(m[col], m[best]);
-        swap(r[col], r[best]);
+        for (int j = 0; j < size; j++) {
+            double temp = m[col][j];
+            m[col][j] = m[best][j];
+            m[best][j] = temp;
+        }
+        double temp = r[col];
+        r[col] = r[best];
+        r[best] = temp;
 
         for (int i = col + 1; i < size; i++) {
             double factor = m[i][col] / m[col][col];
@@ -88,7 +102,10 @@ bool Solver::gaussianElimination() {
         }
     }
 
-    solution.assign(size, 0.0);
+    solution.clear();
+    for (int i = 0; i < size; i++) {
+        solution.push_back(0.0);
+    }
     for (int i = size - 1; i >= 0; i--) {
         double sum = r[i];
         for (int j = i + 1; j < size; j++) {
