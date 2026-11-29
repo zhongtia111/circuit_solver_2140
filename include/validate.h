@@ -1,4 +1,5 @@
 // Jayden Tran EECE2140
+// validate.h: T4 input validation. Declares the Validator class.
 #ifndef VALIDATE_H
 #define VALIDATE_H
 
