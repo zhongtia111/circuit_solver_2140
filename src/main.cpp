@@ -26,6 +26,11 @@ int main() {
         showMenu();
         cin >> choice;
 
+        if (cin.eof()) {
+            cout << endl << "Goodbye!" << endl;
+            break;
+        }
+
         if (cin.fail()) {
             cin.clear();
             cin.ignore(1000, '\n');
