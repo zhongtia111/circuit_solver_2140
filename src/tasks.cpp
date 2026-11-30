@@ -5,6 +5,7 @@
 #include <vector>
 #include "tasks.h"
 #include "circuit.h"
+#include "parser.h"
 #include "validate.h"
 #include "output.h"
 #include "solver.h"
@@ -18,14 +19,41 @@ vector<double> branchCurrents;
 vector<double> powers;
 bool solved = false;
 
-// T1 Tianhong: loads a netlist from a file
-void task1() { cout << "Not implemented yet\n"; }
+// T1 Tianhong: asks for a file name, loads that netlist, and clears old results
+void task1() {
+    cout << "Enter netlist file name (for example tests/example.txt): ";
+    cin >> ws;  // skip the newline left over from the menu choice
+    string filename;
+    getline(cin, filename);
 
-// T2 Tianhong: reads a netlist typed into the terminal
-void task2() { cout << "Not implemented yet\n"; }
+    Parser parser;
+    if (!parser.loadFromFile(filename, circuit)) {
+        cout << "Error: " << parser.getLastError() << ". The current circuit was not changed.\n";
+        return;
+    }
+    solved = false;
+    cout << "Loaded " << circuit.getComponents().size() << " component(s) from " << filename << ".\n";
+}
 
-// T3 Tianhong: prints the loaded circuit
-void task3() { cout << "Not implemented yet\n"; }
+// T2 Tianhong: reads a netlist typed into the terminal, one component per line
+void task2() {
+    cout << "Type one component per line as: Name NodeA NodeB Value  (node 0 is ground)\n";
+    cout << "Press Enter on an empty line or type \"end\" when finished.\n";
+    cin.ignore(1000, '\n');  // skip the newline left over from the menu choice
+
+    Parser parser;
+    if (!parser.readFromTerminal(cin, circuit)) {
+        cout << "Error: " << parser.getLastError() << ". The current circuit was not changed.\n";
+        return;
+    }
+    solved = false;
+    cout << "Loaded " << circuit.getComponents().size() << " component(s) from the terminal.\n";
+}
+
+// T3 Tianhong: prints the loaded circuit, or "No circuit loaded."
+void task3() {
+    circuit.print();
+}
 
 // T4 Jayden: validates the loaded circuit and lists any errors
 void task4() {
