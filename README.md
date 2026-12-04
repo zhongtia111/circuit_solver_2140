@@ -181,6 +181,12 @@ Out of scope for this project:
 
 ---
 
+## AI Use
+
+AI tools were permitted for this project and were used to generate most of the code from our design, pseudocode, and task descriptions. The team planned the architecture and test cases, reviewed and debugged the generated code, and verified all results against hand calculations.
+
+---
+
 ## Repository
 
 GitHub: https://github.com/zhongtia111/circuit_solver_2140
